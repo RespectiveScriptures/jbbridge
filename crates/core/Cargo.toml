@@ -1,0 +1,22 @@
+[package]
+name = "jbbridge-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Protocol core for jbbridge: RakNet status pings, Bedrock MOTD decoding and Java Server List Ping framing."
+
+[dependencies]
+tokio.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+clap.workspace = true
+tracing-subscriber.workspace = true
+
+[lib]
+name = "jbbridge_core"
+
+[[bin]]
+name = "jbbridge"
+path = "src/main.rs"

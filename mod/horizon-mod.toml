@@ -1,0 +1,29 @@
+# jbbridge — Horizon native mod manifest
+#
+# The [native] table pins this mod to ONE exact Horizon build. If you move to
+# a different nightly, run:  cargo horizon-mod update --horizon <BUILD>
+# where BUILD is the full commit after "sdk-" in the launcher's release tag.
+#
+# Pins below match the local install: nightly-2027-01-01-0632bb9
+# (Minecraft 26.4.1). The `mixins` commit is the horizon-mixins tool revision
+# current at that build date. `cargo horizon-mod new` / `update` will refresh
+# all three together.
+
+id = "jbbridge"
+name = "JB Bridge"
+version = "0.1.0"
+api = "0.2"
+side = "client"
+description = "Shows Bedrock Edition servers in Horizon's server list (RakNet status bridge)."
+
+[native]
+game = "26.4.1"
+horizon = "0632bb989214233e82dcd837950a521c15d97d02"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# v0.2 roadmap entries (connection redirect) will be declared here:
+# [[native.mixin]]
+# id = "route_bedrock_join"
+# target = "horizon_client::...::Session::connect"   # resolve against local source
+# kind = "MODIFY_ARG"
+# ...

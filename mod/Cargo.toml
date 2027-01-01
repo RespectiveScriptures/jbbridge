@@ -1,0 +1,12 @@
+# Horizon native mod shell. NOT part of the cargo workspace: it builds only
+# on a machine with the pinned Horizon SDK (.horizon/sdk/, fetched by
+# `cargo horizon-mod check`) and is compiled by the Horizon launcher.
+[package]
+name = "jbbridge-mod"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+jbbridge-core = { path = "../crates/core", default-features = false, features = [] }
+horizon-mod-api = { path = ".horizon/sdk/horizon-mod-api" }

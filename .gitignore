@@ -1,0 +1,17 @@
+# Target: production build
+/target/
+
+# Horizon mod SDK fetched by cargo horizon-mod (never committed)
+mod/.horizon/
+
+# Horizon native-mod build logs
+mod/target/
+target/
+
+# Cargo lockfiles are kept only for binaries; core is a lib in a workspace.
+# Keep Cargo.lock at workspace root for reproducible builds:
+!Cargo.lock
+
+# OS noise
+Thumbs.db
+.DS_Store
